@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
+const base = import.meta.env.BASE_URL;
 const updated = "11 de diciembre de 2026";
 
 const sections = [
@@ -69,7 +70,7 @@ const pending = "reemplazar";
 	<div class="mx-auto w-full max-w-measure px-pad py-[clamp(3rem,7vw,6rem)]">
 		<a
 			class="group inline-flex min-h-11 items-center gap-2 font-sans text-[0.82rem] font-medium text-mist transition-colors duration-300 hover:text-ember-bright focus-visible:text-ember-bright"
-			href="/"
+			href={base}
 		>
 			<svg class="size-3.5 shrink-0 transition-transform duration-300 ease-soft group-hover:-translate-x-0.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 				<path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />

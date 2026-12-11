@@ -1,17 +1,18 @@
 ---
+const base = import.meta.env.BASE_URL;
 const nav = [
-	{ href: "/#areas", label: "Áreas" },
-	{ href: "/#metodo", label: "Método" },
-	{ href: "/#sobre", label: "Sobre" },
-	{ href: "/privacidad", label: "Política de privacidad" },
-	{ href: "/aviso-legal", label: "Aviso legal" },
+	{ href: "#areas", label: "Áreas" },
+	{ href: "#metodo", label: "Método" },
+	{ href: "#sobre", label: "Sobre" },
+	{ href: "privacidad", label: "Política de privacidad" },
+	{ href: "aviso-legal", label: "Aviso legal" },
 ];
 ---
 
 <footer class="bg-ink py-[clamp(2.5rem,4vw,3.5rem)]">
 	<div class="mx-auto w-full max-w-measure px-pad">
 		<div class="flex flex-col justify-between gap-x-10 gap-y-6 border-b border-line pb-7 sm:flex-row sm:items-baseline">
-			<a class="flex items-baseline gap-3" href="/" aria-label="Claudia Vergara, abogada — inicio">
+			<a class="flex items-baseline gap-3" href={base} aria-label="Claudia Vergara, abogada — inicio">
 				<span class="text-[1.05rem] leading-none font-medium tracking-[-0.02em]">Claudia Vergara</span>
 				<span class="font-sans text-[0.7rem] font-medium tracking-[0.2em] text-ash uppercase">Abogada</span>
 			</a>
@@ -20,7 +21,7 @@ const nav = [
 					nav.map((link) => (
 						<a
 							class="inline-flex min-h-9 items-center py-2 font-sans text-[0.7rem] font-medium tracking-[0.13em] text-mist uppercase transition-colors duration-300 hover:text-ember-bright focus-visible:text-ember-bright"
-							href={link.href}
+							href={`${base}${link.href}`}
 						>
 							{link.label}
 						</a>

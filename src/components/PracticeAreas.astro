@@ -1,4 +1,5 @@
 ---
+const base = import.meta.env.BASE_URL;
 const areas = [
 	{
 		title: "Derecho penal",
@@ -89,7 +90,7 @@ const areas = [
 							<p class="max-w-[40ch] text-[0.94rem] leading-[1.65] text-mist">{area.desc}</p>
 							<a
 								class="mt-5 inline-flex min-h-11 items-center gap-1.5 font-sans text-[0.7rem] font-medium tracking-[0.14em] text-ember-bright uppercase underline-offset-4 transition-colors duration-300 hover:text-bone hover:underline focus-visible:text-bone focus-visible:underline"
-								href="/contacto"
+								href={`${base}contacto`}
 							>
 								Consultar por esta área
 								<svg class="size-3 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
