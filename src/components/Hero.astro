@@ -1,7 +1,10 @@
 ---
+import { Image } from "astro:assets";
 import ActionLink from "./ActionLink.astro";
+import hero_img from "@/assets/hero-img.webp";
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 
 const facts = [
 	{
@@ -29,9 +32,9 @@ const facts = [
 	<div class="relative flex flex-1 flex-col">
 		<div class="absolute right-0 bottom-0 flex items-center gap-2 text-ash">
 			<div class="flex justify-center items-center">
-				<img
+				<Image
 					class="hidden xl:block opacity-50 object-contain w-screen rounded-md"
-					src={"src/assets/abogado-img.webp"}
+					src={hero_img}
 					alt=""
 				/>
 			</div>
@@ -60,12 +63,12 @@ const facts = [
 						tribunales, sin intermediarios.
 					</p>
 					<div class="mt-9 flex flex-col items-stretch gap-5 sm:flex-row sm:items-center sm:gap-7">
-						<ActionLink class="w-full sm:w-auto" href={`${base}contacto`}>
+						<ActionLink class="w-full sm:w-auto" href={`${base}/contacto`}>
 							Cuéntenos su caso
 						</ActionLink>
 						<a
 							class="group inline-flex min-h-11 items-center justify-center gap-2 self-start border-b border-line-strong pb-1 font-sans text-[0.7rem] font-medium tracking-[0.14em] text-bone uppercase transition-colors duration-300 hover:border-ember hover:text-ember-bright focus-visible:border-ember focus-visible:text-ember-bright sm:self-auto"
-							href={`${base}#areas`}
+							href={`${base}/#areas`}
 						>
 							Ver las áreas
 							<svg

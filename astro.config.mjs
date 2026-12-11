@@ -12,6 +12,9 @@ export default defineConfig({
   site: inActions ? `https://${process.env.GITHUB_REPOSITORY_OWNER}.github.io` : undefined,
   base: inActions && repo ? `/${repo}` : undefined,
   vite: {
+    resolve: {
+      alias: { "@": new URL("./src", import.meta.url).pathname },
+    },
     plugins: [tailwindcss()],
-  },
+  }
 });

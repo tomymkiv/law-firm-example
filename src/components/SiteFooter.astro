@@ -1,5 +1,5 @@
 ---
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const nav = [
 	{ href: "#areas", label: "Áreas" },
 	{ href: "#metodo", label: "Método" },
@@ -21,7 +21,7 @@ const nav = [
 					nav.map((link) => (
 						<a
 							class="inline-flex min-h-9 items-center py-2 font-sans text-[0.7rem] font-medium tracking-[0.13em] text-mist uppercase transition-colors duration-300 hover:text-ember-bright focus-visible:text-ember-bright"
-							href={`${base}${link.href}`}
+							href={`${base}/${link.href}`}
 						>
 							{link.label}
 						</a>

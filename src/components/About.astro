@@ -1,3 +1,7 @@
+---
+import abogada from "@/assets/about-img.webp";
+import { Image } from "astro:assets";
+---
 <section
 	id="sobre"
 	class="border-b border-line py-[clamp(4.5rem,8vw,7rem)]"
@@ -33,7 +37,7 @@
 
 		<div class="col-span-full self-start lg:col-span-4 lg:col-start-9">
 			<div class="overflow-hidden xl:min-w-[200px] xl:min-h-[200px] rounded-2xl border border-line bg-surface">
-				<img class="block h-auto xl:h-full w-full object-cover" src="https://imgs.search.brave.com/YL14DibCkrRcJXYUp6FSOEqY_jLsqvvbL4moINC4-5Y/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMjE5/MjY1Njk3Mi9lcy9m/b3RvL3JldHJhdG8t/ZGUtdW5hLWFib2dh/ZGEtby1wcm9jdXJh/ZG9yYS10cmFiYWph/bmRvLWVuLWVsLWRl/c3BhY2hvLXNvbnJp/ZW5kby15LW1pcmFu/ZG8tYS1sYS1jJUMz/JUExbWFyYS5qcGc_/cz02MTJ4NjEyJnc9/MCZrPTIwJmM9dFhR/UVFaWldGS0pkNjdW/RmxrSF8tQV9fdlV4/dThVX1hNNWRiY2JZ/bDQ3Zz0" alt="" />
+				<Image class="block h-auto xl:h-full w-full object-cover" src={abogada} alt="" />
 			</div>
 		</div>
 	</div>

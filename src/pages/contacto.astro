@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const fields = [
     {
         name: "telefono",
@@ -50,7 +50,7 @@ const fields = [
                     leer la {" "}
                     <a
                         class="text-bone underline decoration-line-strong underline-offset-4 transition-colors duration-300 hover:text-ember-bright hover:decoration-ember"
-                        href={`${base}privacidad`}>
+                        href={`${base}/privacidad`}>
                         política de privacidad
                     </a>
                     .
