@@ -1,20 +1,19 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
+import { fileURLToPath } from "node:url";
 
-// En GitHub Actions, el sitio se publica como project page en /<repo>.
-// shortcut: asume repo distinto de <owner>.github.io; si usas custom domain, borra base.
-const inActions = process.env.GITHUB_ACTIONS === "true";
-const repo = process.env.GITHUB_REPOSITORY?.split("/")[1];
+// Project page de GitHub Pages. Si cambia el repo o usás custom domain, ajustá este valor.
+const base = "/law-firm-example";
 
 // https://astro.build/config
 export default defineConfig({
-  site: inActions ? `https://${process.env.GITHUB_REPOSITORY_OWNER}.github.io` : undefined,
-  base: inActions && repo ? `/${repo}` : undefined,
+  site: "https://tomymkiv.github.io",
+  base: process.env.NODE_ENV === "development" ? "/" : base,
   vite: {
     resolve: {
-      alias: { "@": new URL("./src", import.meta.url).pathname },
+      alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
     },
     plugins: [tailwindcss()],
-  }
+  },
 });
