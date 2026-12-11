@@ -8,6 +8,56 @@ const nav = [
 
 ---
 
+<script is:inline>
+	// Delegación en document: el script se ejecuta antes del header, así el primer
+	// toque funciona y los listeners sobreviven al swap de <ClientRouter />.
+	const setMenuOpen = (open) => {
+		const toggle = document.querySelector("[data-menu-toggle]");
+		const panel = document.querySelector("[data-menu-panel]");
+		if (!toggle || !panel) return;
+		toggle.setAttribute("aria-expanded", String(open));
+		panel.dataset.open = String(open);
+		panel.inert = !open;
+	};
+
+	document.addEventListener("click", (event) => {
+		const target = event.target;
+		if (!(target instanceof Element)) return;
+		const toggle = target.closest("[data-menu-toggle]");
+		if (toggle) {
+			setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+		} else if (target.closest("[data-menu-panel] a")) {
+			setMenuOpen(false);
+		}
+	});
+
+	document.addEventListener("keydown", (event) => {
+		const panel = document.querySelector("[data-menu-panel]");
+		if (event.key === "Escape" && panel?.dataset.open === "true") {
+			setMenuOpen(false);
+			document.querySelector("[data-menu-toggle]")?.focus();
+		}
+	});
+
+	document.addEventListener("pointerdown", (event) => {
+		const target = event.target;
+		const panel = document.querySelector("[data-menu-panel]");
+		const toggle = document.querySelector("[data-menu-toggle]");
+		if (
+			target instanceof Element &&
+			panel?.dataset.open === "true" &&
+			!panel.contains(target) &&
+			!toggle?.contains(target)
+		) {
+			setMenuOpen(false);
+		}
+	});
+
+	window.matchMedia("(min-width: 768px)").addEventListener("change", (event) => {
+		if (event.matches) setMenuOpen(false);
+	});
+</script>
+
 <header class="sticky top-0 z-50 border-b border-line bg-ink">
 	<div class="mx-auto flex min-h-18 w-full max-w-measure items-center justify-between gap-6 px-pad">
 		<a class="flex items-baseline gap-3" href={`${base}/`} aria-label="Claudia Vergara, abogada — inicio">
@@ -158,46 +208,3 @@ const nav = [
 		transform: rotate(-45deg);
 	}
 </style>
-
-<script>
-	function initMenu() {
-		const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
-		const panel = document.querySelector<HTMLDivElement>("[data-menu-panel]");
-		if (!toggle || !panel || toggle.dataset.ready) return;
-		toggle.dataset.ready = "true";
-
-		const setOpen = (open: boolean) => {
-			toggle.setAttribute("aria-expanded", String(open));
-			panel.dataset.open = String(open);
-			panel.inert = !open;
-		};
-
-		toggle.addEventListener("click", () => {
-			setOpen(toggle.getAttribute("aria-expanded") !== "true");
-		});
-
-		panel.querySelectorAll("a").forEach((link) => {
-			link.addEventListener("click", () => setOpen(false));
-		});
-
-		document.addEventListener("keydown", (event) => {
-			if (event.key === "Escape" && panel.dataset.open === "true") {
-				setOpen(false);
-				toggle.focus();
-			}
-		});
-
-		document.addEventListener("pointerdown", (event) => {
-			const target = event.target as Node;
-			if (panel.dataset.open === "true" && !panel.contains(target) && !toggle.contains(target)) {
-				setOpen(false);
-			}
-		});
-
-		window.matchMedia("(min-width: 768px)").addEventListener("change", (event) => {
-			if (event.matches) setOpen(false);
-		});
-	}
-
-	initMenu();
-</script>
