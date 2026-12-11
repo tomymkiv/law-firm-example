@@ -1,0 +1,113 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const updated = "11 de diciembre de 2026";
+
+const sections = [
+	{
+		title: "Responsable del tratamiento",
+		body: [
+			"Claudia Vergara, abogada, es responsable de los datos personales que recibe a través de este sitio.",
+			"Domicilio: Av. V. Fair 1451, B1805 Esteban Echeverría, Provincia de Buenos Aires, Argentina. Contacto: reemplazar.",
+		],
+	},
+	{
+		title: "Datos que se recogen",
+		body: [
+			"A través del formulario se reciben el nombre, el teléfono o WhatsApp, el correo electrónico y la descripción del asunto.",
+			"Al escribir por WhatsApp también se reciben los datos que usted decida compartir en esa conversación, incluido su número de teléfono.",
+		],
+	},
+	{
+		title: "Finalidad",
+		body: [
+			"Los datos se usan para atender su consulta y, si corresponde, coordinar una consulta legal.",
+		],
+	},
+	{
+		title: "Base legal",
+		body: [
+			"El tratamiento se basa en su consentimiento libre, expreso e informado, conforme a los artículos 5 y 6 de la Ley 25.326.",
+		],
+	},
+	{
+		title: "Destinatarios y cesiones",
+		body: [
+			"Los datos son conocidos solo por los abogados del estudio. No se ceden a terceros con fines comerciales.",
+		],
+	},
+	{
+		title: "Plazo de conservación",
+		body: [
+			"Los datos se conservan mientras dure la relación o la consulta. Luego se suprimen.",
+		],
+	},
+	{
+		title: "Derechos del titular",
+		body: [
+			"Puede solicitar el acceso a sus datos (gratuito cada 6 meses, art. 14), su rectificación y supresión (art. 16) y el retiro del consentimiento (art. 27).",
+			"Los plazos de respuesta son de 10 días corridos para el acceso y de 5 días hábiles para la rectificación o supresión.",
+		],
+	},
+	{
+		title: "Cómo ejercerlos",
+		body: ["Escribiendo a reemplazar o por WhatsApp a reemplazar."],
+	},
+	{
+		title: "Cookies",
+		body: ["Este sitio no utiliza cookies."],
+	},
+];
+
+const pending = "reemplazar";
+---
+
+<Layout
+	title="Política de privacidad — Claudia Vergara, abogada"
+	description="Cómo se tratan los datos personales que se reciben a través del sitio de Claudia Vergara, abogada."
+>
+	<div class="mx-auto w-full max-w-measure px-pad py-[clamp(3rem,7vw,6rem)]">
+		<a
+			class="group inline-flex min-h-11 items-center gap-2 font-sans text-[0.82rem] font-medium text-mist transition-colors duration-300 hover:text-ember-bright focus-visible:text-ember-bright"
+			href="/"
+		>
+			<svg class="size-3.5 shrink-0 transition-transform duration-300 ease-soft group-hover:-translate-x-0.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+				<path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+			</svg>
+			Volver al inicio
+		</a>
+
+		<h1 class="mt-8 max-w-[20ch] text-[clamp(2.5rem,5.4vw,4rem)] leading-[1.02]">
+			Política de privacidad
+		</h1>
+		<p class="mt-4 font-sans text-[0.7rem] font-medium tracking-[0.16em] text-ash uppercase">
+			Última actualización: {updated}
+		</p>
+
+		<div class="mt-[clamp(2.5rem,5vw,4rem)] max-w-[58ch]">
+			{
+				sections.map((section) => (
+					<section class="border-t border-line py-[clamp(1.75rem,3vw,2.5rem)]">
+						<h2 class="mb-3 text-[1.2rem] leading-[1.2] font-medium tracking-[-0.015em]">
+							{section.title}
+						</h2>
+						{section.body.map((paragraph) => (
+							<p class="text-[0.94rem] leading-[1.75] text-mist [&+p]:mt-3">
+								{paragraph.split(pending).map((part, index, parts) => (
+									<>
+										{part}
+										{index < parts.length - 1 && (
+											<span class="text-ember-bright underline decoration-line-strong decoration-dashed underline-offset-4">
+												{pending}
+											</span>
+										)}
+									</>
+								))}
+							</p>
+						))}
+					</section>
+				))
+			}
+		</div>
+	</div>
+</Layout>

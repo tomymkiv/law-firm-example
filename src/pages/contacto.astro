@@ -1,0 +1,269 @@
+---
+import Layout from "../layouts/Layout.astro";
+const fields = [
+    {
+        name: "telefono",
+        label: "Teléfono",
+        type: "tel",
+        autocomplete: "tel",
+        placeholder: "Ej: +54 9 1234 5678",
+    },
+    {
+        name: "correo",
+        label: "Correo",
+        type: "email",
+        autocomplete: "email",
+        placeholder: "nombre@correo.com",
+    },
+] as const;
+---
+
+<Layout
+    title="Contacto — Dra. Claudia Vergara"
+    description="Contactar a la Dra. Claudia Vergara"
+>
+    <section
+        id="contacto"
+        class="border-b border-line bg-surface-2 py-[clamp(4.5rem,8vw,7rem)]"
+        aria-labelledby="contacto-title"
+    >
+        <div class="mx-auto grid w-full max-w-measure grid-cols-12 items-start gap-x-6 gap-y-[clamp(2.5rem,5vw,4rem)] px-pad">
+            <div class="col-span-full lg:col-span-5">
+                <h2
+                    id="contacto-title"
+                    class="max-w-[14ch] text-[clamp(2.3rem,4.6vw,3.75rem)] leading-[1.04]"
+                >
+                    Empecemos por lo que le pasó.
+                </h2>
+                <p class="mt-7 max-w-[46ch] text-[0.98rem] leading-[1.7] text-mist">
+                    Escriba y cuente su situación en sus palabras. La primera
+                    conversación sirve para saber si el caso corresponde, qué
+                    viene y con qué plazos.
+                </p>
+                <p class="mt-4 max-w-[46ch] text-[0.98rem] leading-[1.7] text-mist">
+                    Si hay una urgencia —una detención, una audiencia mañana,
+                    una medida de protección—, dígalo desde el principio.
+                </p>
+                <p class="mt-8 max-w-[44ch] text-[0.82rem] leading-[1.6] text-ash">
+                    Sus datos se usan solo para responder su consulta. Puede
+                    leer la {" "}
+                    <a
+                        class="text-bone underline decoration-line-strong underline-offset-4 transition-colors duration-300 hover:text-ember-bright hover:decoration-ember"
+                        href="/privacidad">
+                        política de privacidad
+                    </a>
+                    .
+                </p>
+            </div>
+
+            <div class="col-span-full lg:col-span-6 lg:col-start-7">
+                <form
+                    id="consulta"
+                    class="rounded-2xl border border-line bg-ink p-[clamp(1.5rem,3vw,2.25rem)]"
+                    novalidate
+                >
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        {fields.map((field) => (
+                            <div>
+                                <label
+                                    for={field.name}
+                                    class="mb-2 block font-sans text-[0.7rem] font-medium tracking-[0.16em] text-ash uppercase"
+                                >
+                                    {field.label}
+                                </label>
+                                <input
+                                    id={field.name}
+                                    name={field.name}
+                                    type={field.type}
+                                    autocomplete={field.autocomplete}
+                                    inputmode={
+                                        field.type === "tel" ? "tel" : undefined
+                                    }
+                                    placeholder={field.placeholder}
+                                    required
+                                    aria-describedby={`${field.name}-error`}
+                                    class="w-full rounded-lg border border-line-strong bg-surface px-4 py-3.5 text-[1rem] text-bone transition-[border-color,background-color] duration-300 placeholder:text-ash focus:border-ember focus:bg-surface-2 aria-invalid:border-ember-bright"
+                                />
+                                <p
+                                    id={`${field.name}-error`}
+                                    data-error-for={field.name}
+                                    role="alert"
+                                    class="mt-1.5 hidden font-sans text-[0.72rem] leading-[1.4] text-ember-bright"
+                                />
+                            </div>
+                        ))}
+
+                        <div class="sm:col-span-2">
+                            <label
+                                for="mensaje"
+                                class="mb-2 block font-sans text-[0.7rem] font-medium tracking-[0.16em] text-ash uppercase"
+                            >
+                                Su situación
+                            </label>
+                            <textarea
+                                id="mensaje"
+                                name="mensaje"
+                                rows="4"
+                                autocomplete="off"
+                                placeholder="Qué pasó, qué necesita y qué plazos corren."
+                                required
+                                aria-describedby="mensaje-error"
+                                class="w-full resize-y rounded-lg border border-line-strong bg-surface px-4 py-3.5 text-[1rem] leading-[1.6] text-bone transition-[border-color,background-color] duration-300 placeholder:text-ash focus:border-ember focus:bg-surface-2 aria-invalid:border-ember-bright"
+                            ></textarea>
+                            <p
+                                id="mensaje-error"
+                                data-error-for="mensaje"
+                                role="alert"
+                                class="mt-1.5 hidden font-sans text-[0.72rem] leading-[1.4] text-ember-bright"
+                            />
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="group mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-lg border border-ember bg-ember px-5 py-3.5 font-sans text-[0.7rem] font-medium tracking-[0.13em] text-ink uppercase transition-[background-color,border-color] duration-300 ease-soft hover:border-ember-bright hover:bg-ember-bright focus-visible:border-ember-bright focus-visible:bg-ember-bright sm:w-auto"
+                    >
+                        Enviar consulta
+                        <svg
+                            class="size-[0.95rem] shrink-0 transition-transform duration-300 ease-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            ></path>
+                        </svg>
+                    </button>
+
+                    <p
+                        id="consulta-estado"
+                        role="status"
+                        class="mt-4 min-h-5 max-w-[40ch] text-[0.82rem] leading-[1.6] text-mist"
+                    ></p>
+
+                    <p class="mt-5 border-t border-line pt-4 text-[0.75rem] leading-[1.6] text-ash">
+                        Sitio en preparación: el envío aún no está conectado y
+                        los datos de contacto se completan antes de publicar.
+                    </p>
+                </form>
+            </div>
+        </div>
+        <div class="mx-auto mt-[clamp(2.5rem,5vw,4rem)] w-full max-w-measure px-pad">
+            <div class="grid grid-cols-12 gap-x-6 gap-y-7 border-t border-line pt-[clamp(2rem,4vw,3rem)]">
+                <div class="col-span-full lg:col-span-5">
+                    <p class="font-sans text-[0.7rem] font-medium tracking-[0.16em] text-ash uppercase">
+                        Ubicación
+                    </p>
+                    <h3 class="mt-3 max-w-[16ch] text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[1.08]">
+                        Visítenos en la oficina
+                    </h3>
+                    <p class="mt-4 max-w-[40ch] text-[0.94rem] leading-[1.65] text-mist">
+                        Av. V. Fair 1451, B1805 Esteban Echeverría, Provincia de Buenos Aires, Argentina.
+                    </p>
+                    <a
+                        class="group mt-5 inline-flex min-h-11 items-center gap-1.5 font-sans text-[0.7rem] font-medium tracking-[0.14em] text-ember-bright uppercase underline-offset-4 transition-colors duration-300 hover:text-bone hover:underline focus-visible:text-bone focus-visible:underline"
+                        href="https://maps.google.com/?q=Av.+V.+Fair+1451,+B1805+Esteban+Echeverr%C3%ADa,+Provincia+de+Buenos+Aires"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Ver en Google Maps
+                        <svg class="size-3 shrink-0 transition-transform duration-300 ease-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="col-span-full lg:col-span-6 lg:col-start-7">
+                    <div class="aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface">
+                        <iframe
+                            class="h-full w-full"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d818.9353474483678!2d-58.496570430334735!3d-34.812447597224086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcd1088f855c09%3A0x17da7d25b33320e7!2sAv.%20V.%20Fair%201451%2C%20B1805%20Esteban%20Echeverr%C3%ADa%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1796993340234!5m2!1ses!2sar"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            title="Mapa de la oficina en Av. V. Fair 1451, Esteban Echeverría"
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const rules: Record<string, (value: string) => string | null> = {
+            telefono: (value) =>
+                /^\+?[\d\s()-]{8,}$/.test(value) &&
+                value.replace(/\D/g, "").length >= 8
+                    ? null
+                    : "Ingrese un teléfono válido (al menos 8 dígitos).",
+            correo: (value) =>
+                /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)
+                    ? null
+                    : "Ingrese un correo válido.",
+            mensaje: (value) =>
+                value.trim().length >= 10
+                    ? null
+                    : "Cuente su situación en al menos 10 caracteres.",
+        };
+
+        function initForm() {
+            const form = document.querySelector<HTMLFormElement>("#consulta");
+            const status =
+                document.querySelector<HTMLParagraphElement>(
+                    "#consulta-estado",
+                );
+            if (!form || !status || form.dataset.ready) return;
+            form.dataset.ready = "true";
+
+            const setError = (name: string, message: string | null) => {
+                const field = form.elements.namedItem(name) as
+                    HTMLInputElement | HTMLTextAreaElement | null;
+                const error = document.querySelector<HTMLParagraphElement>(
+                    `[data-error-for="${name}"]`,
+                );
+                if (!field || !error) return;
+
+                error.textContent = message ?? "";
+                error.classList.toggle("hidden", !message);
+                field.setAttribute("aria-invalid", message ? "true" : "false");
+            };
+
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                let firstInvalid:
+                    HTMLInputElement | HTMLTextAreaElement | null = null;
+
+                for (const [name, rule] of Object.entries(rules)) {
+                    const field = form.elements.namedItem(name) as
+                        HTMLInputElement | HTMLTextAreaElement;
+                    const message = rule(field.value);
+                    setError(name, message);
+                    if (message && !firstInvalid) firstInvalid = field;
+                }
+
+                if (firstInvalid) {
+                    status.textContent = "Revise los campos marcados.";
+                    firstInvalid.focus();
+                    return;
+                }
+
+                // shortcut: no inbox or backend yet; connect this before launch.
+                status.textContent =
+                    "Formulario validado. El envío aún no está conectado: los datos de contacto se confirman antes de publicar.";
+                form.reset();
+            });
+
+            form.addEventListener("input", (event) => {
+                const name = (event.target as HTMLInputElement).name;
+                if (name && rules[name]) setError(name, null);
+            });
+        }
+
+        initForm();
+    </script>
+</Layout>

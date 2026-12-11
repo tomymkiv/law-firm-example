@@ -1,0 +1,23 @@
+---
+interface Props {
+	href: string;
+	class?: string;
+}
+
+const { href, class: className = "" } = Astro.props;
+
+const base =
+	"group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg border border-ember bg-ember px-5 py-3.5 font-sans text-[0.7rem] font-medium tracking-[0.13em] text-ink uppercase transition-[background-color,border-color,color] duration-300 ease-soft hover:border-ember-bright hover:bg-ember-bright focus-visible:border-ember-bright focus-visible:bg-ember-bright";
+---
+
+<a class:list={[base, className]} href={href}>
+	<slot />
+	<svg
+		class="size-[0.95rem] shrink-0 transition-transform duration-300 ease-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+		viewBox="0 0 16 16"
+		fill="none"
+		aria-hidden="true"
+	>
+		<path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+	</svg>
+</a>

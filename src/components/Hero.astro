@@ -1,0 +1,109 @@
+---
+import ActionLink from "./ActionLink.astro";
+
+const facts = [
+	{
+		figure: "Tres",
+		label: "Áreas de práctica",
+		detail: "Penal, laboral y familia.",
+	},
+	{
+		figure: "Una",
+		label: "Abogada a cargo",
+		detail: "Evalúa, decide y representa.",
+	},
+	{
+		figure: "Cero",
+		label: "Intermediarios",
+		detail: "Trato directo, sin derivaciones.",
+	},
+];
+---
+
+<section
+	class="relative flex flex-col overflow-hidden border-b border-line bg-ink min-h-[calc(100svh-4.5rem)]"
+	aria-labelledby="hero-title"
+>
+	<div class="relative flex flex-1 flex-col">
+		<div class="absolute right-0 bottom-0 flex items-center gap-2 text-ash">
+			<div class="flex justify-center items-center">
+				<img
+					class="hidden xl:block opacity-50 object-contain w-screen rounded-md"
+					src={"src/assets/abogado-img.webp"}
+					alt=""
+				/>
+			</div>
+		</div>
+		<div
+			class="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
+			aria-hidden="true"
+		>
+			<div class="absolute top-[-20%] right-0 h-[120%] w-[56%] bg-[radial-gradient(ellipse_at_60%_42%,rgba(221,143,67,0.17)_0%,rgba(221,143,67,0.06)_36%,rgba(221,143,67,0)_68%)]"></div>
+			<div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40"></div>
+		</div>
+
+		<div class="relative z-10 mx-auto flex w-full max-w-measure flex-1 items-center px-pad py-16 sm:py-20 lg:py-20">
+			<div class="grid w-full grid-cols-12 gap-6">
+				<div class="col-span-full animate-[hero-in_850ms_var(--ease-soft)_both] lg:col-span-8 xl:col-span-7">
+					<h1
+						id="hero-title"
+						class="max-w-[12.5ch] text-[clamp(2.8rem,11vw,3.75rem)] leading-[0.99] tracking-[-0.035em] sm:text-[clamp(3.5rem,8vw,5rem)] lg:text-[clamp(4.25rem,6vw,5.75rem)]"
+					>
+						Su caso, en manos de una{" "}
+						<span class="text-ember-bright">sola abogada.</span>
+					</h1>
+					<p class="mt-7 max-w-[46ch] text-[1rem] leading-[1.7] text-mist sm:mt-8 sm:text-[1.05rem]">
+						Derecho penal, laboral y de familia. La misma abogada
+						que escucha su caso lo estudia y lo representa ante los
+						tribunales, sin intermediarios.
+					</p>
+					<div class="mt-9 flex flex-col items-stretch gap-5 sm:flex-row sm:items-center sm:gap-7">
+						<ActionLink class="w-full sm:w-auto" href="/contacto">
+							Cuéntenos su caso
+						</ActionLink>
+						<a
+							class="group inline-flex min-h-11 items-center justify-center gap-2 self-start border-b border-line-strong pb-1 font-sans text-[0.7rem] font-medium tracking-[0.14em] text-bone uppercase transition-colors duration-300 hover:border-ember hover:text-ember-bright focus-visible:border-ember focus-visible:text-ember-bright sm:self-auto"
+							href="/#areas"
+						>
+							Ver las áreas
+							<svg
+								class="size-3.5 shrink-0 transition-transform duration-300 ease-soft group-hover:translate-y-0.5"
+								viewBox="0 0 16 16"
+								fill="none"
+								aria-hidden="true"
+							>
+								<path
+									d="M8 3v10M3.5 8.5 8 13l4.5-4.5"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								></path>
+							</svg>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="relative z-10 border-t border-line bg-ink">
+		<dl class="mx-auto grid w-full max-w-measure grid-cols-1 px-pad sm:grid-cols-3">
+			{facts.map((fact) => (
+				<div class="border-t border-line py-5 first:border-t-0 sm:border-t-0 sm:border-l sm:py-6 sm:px-7 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0">
+					<dt class="text-[clamp(1.9rem,3vw,2.4rem)] leading-none tracking-[-0.03em] text-bone">
+						{fact.figure}
+					</dt>
+					<dd class="mt-2.5">
+						<span class="block font-sans text-[0.7rem] font-medium tracking-[0.16em] text-mist uppercase">
+							{fact.label}
+						</span>
+						<span class="mt-1 block text-[0.86rem] leading-[1.5] text-ash">
+							{fact.detail}
+						</span>
+					</dd>
+				</div>
+			))}
+		</dl>
+	</div>
+</section>

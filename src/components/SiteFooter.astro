@@ -1,0 +1,39 @@
+---
+const nav = [
+	{ href: "/#areas", label: "Áreas" },
+	{ href: "/#metodo", label: "Método" },
+	{ href: "/#sobre", label: "Sobre" },
+	{ href: "/privacidad", label: "Política de privacidad" },
+	{ href: "/aviso-legal", label: "Aviso legal" },
+];
+---
+
+<footer class="bg-ink py-[clamp(2.5rem,4vw,3.5rem)]">
+	<div class="mx-auto w-full max-w-measure px-pad">
+		<div class="flex flex-col justify-between gap-x-10 gap-y-6 border-b border-line pb-7 sm:flex-row sm:items-baseline">
+			<a class="flex items-baseline gap-3" href="/" aria-label="Claudia Vergara, abogada — inicio">
+				<span class="text-[1.05rem] leading-none font-medium tracking-[-0.02em]">Claudia Vergara</span>
+				<span class="font-sans text-[0.7rem] font-medium tracking-[0.2em] text-ash uppercase">Abogada</span>
+			</a>
+			<nav class="flex flex-wrap items-center gap-x-6 gap-y-3" aria-label="Pie de página">
+				{
+					nav.map((link) => (
+						<a
+							class="inline-flex min-h-9 items-center py-2 font-sans text-[0.7rem] font-medium tracking-[0.13em] text-mist uppercase transition-colors duration-300 hover:text-ember-bright focus-visible:text-ember-bright"
+							href={link.href}
+						>
+							{link.label}
+						</a>
+					))
+				}
+			</nav>
+		</div>
+		<div class="flex flex-col justify-between gap-x-10 gap-y-3 pt-5 text-[0.74rem] leading-[1.6] text-ash sm:flex-row">
+			<p class="max-w-[70ch]">
+				© 2026 Claudia Vergara, abogada. La información de este sitio es general y no
+				sustituye la evaluación de un caso concreto.
+			</p>
+			<p class="shrink-0">Sitio en preparación — datos por confirmar.</p>
+		</div>
+	</div>
+</footer>

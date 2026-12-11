@@ -1,0 +1,52 @@
+---
+const steps = [
+	{
+		num: "01",
+		title: "Primera conversación",
+		text: "Me cuenta qué pasó, qué necesita y qué plazos corren. Puede escribir o llamar; no necesita preparar un discurso.",
+	},
+	{
+		num: "02",
+		title: "Diagnóstico y estrategia",
+		text: "Reviso los antecedentes, identifico los riesgos y le explico las opciones con sus consecuencias, en lenguaje claro.",
+	},
+	{
+		num: "03",
+		title: "Representación",
+		text: "Asumo el caso ante el tribunal que corresponda y le informo de cada actuación relevante.",
+	},
+	{
+		num: "04",
+		title: "Seguimiento",
+		text: "Hasta la sentencia, el acuerdo o la medida. Al cierre, le explico qué quedó resuelto y qué sigue.",
+	},
+];
+---
+
+<section id="metodo" class="border-b border-line bg-surface py-[clamp(4.5rem,8vw,7rem)]" aria-labelledby="metodo-title">
+	<div class="mx-auto grid w-full max-w-measure grid-cols-12 gap-x-6 gap-y-10 px-pad">
+		<div class="col-span-full lg:col-span-4">
+			<h2 id="metodo-title" class="max-w-[12ch] text-[clamp(2.15rem,4.2vw,3.4rem)] leading-[1.06]">
+				Cómo trabajo
+			</h2>
+			<p class="mt-6 max-w-[40ch] text-[0.98rem] leading-[1.7] text-mist">
+				La primera conversación sirve para ordenar el caso, no para vender una
+				solución. Estos son los pasos, en orden.
+			</p>
+		</div>
+
+		<ol class="col-span-full border-t border-line lg:col-span-7 lg:col-start-6">
+			{
+				steps.map((step) => (
+					<li class="grid grid-cols-1 gap-x-6 gap-y-2 border-b border-line py-7 sm:grid-cols-[2.5rem_minmax(0,0.9fr)_minmax(0,1.5fr)] sm:gap-y-0 lg:py-8">
+						<span class="pt-0.5 font-sans text-[0.7rem] font-medium tracking-[0.18em] text-ember tabular-nums">
+							{step.num}
+						</span>
+						<h3 class="text-[1.25rem] leading-[1.15] font-medium tracking-[-0.02em]">{step.title}</h3>
+						<p class="text-[0.9rem] leading-[1.65] text-mist">{step.text}</p>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>

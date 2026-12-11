@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Claudia Vergara — abogada
+   Sistema: carbón cálido, hueso y ámbar; una sola familia sans.
+   Solo lo que Tailwind no puede expresar: fuentes, tokens, base.
+   ───────────────────────────────────────────────────────────── */
+
+@font-face {
+	font-family: "Archivo";
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url("../assets/fonts/archivo-latin-ext.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "Archivo";
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url("../assets/fonts/archivo-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+	--color-ink: #0b0a08;
+	--color-surface: #12100d;
+	--color-surface-2: #181510;
+	--color-bone: #f4efe6;
+	--color-mist: #b8b0a3;
+	--color-ash: #9c9385;
+	--color-ember: #dd8f43;
+	--color-ember-bright: #f0a75f;
+	--color-ember-ink: #8a4c16;
+	--color-line: rgba(244, 239, 230, 0.12);
+	--color-line-strong: rgba(244, 239, 230, 0.22);
+	--color-ink-line: rgba(11, 10, 8, 0.14);
+	--color-ink-soft: #5c554a;
+
+	--font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+	--spacing-pad: clamp(1.25rem, 4vw, 3.5rem);
+	--container-measure: 74rem;
+
+	--ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 5.5rem;
+		scrollbar-color: var(--color-ember) var(--color-ink);
+		scrollbar-width: thin;
+	}
+
+	body {
+		background: var(--color-ink);
+		color: var(--color-bone);
+		font-family: var(--font-sans);
+		font-size: 1rem;
+		font-weight: 400;
+		line-height: 1.65;
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-weight: 400;
+		letter-spacing: -0.03em;
+		line-height: 1.06;
+		text-wrap: balance;
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+
+	button,
+	input,
+	textarea,
+	select {
+		font: inherit;
+	}
+
+	::selection {
+		background: var(--color-ember);
+		color: var(--color-ink);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-ember-bright);
+		outline-offset: 3px;
+	}
+
+	input,
+	textarea {
+		caret-color: var(--color-ember);
+	}
+}
+
+@keyframes hero-in {
+	from {
+		opacity: 0;
+		transform: translateY(1rem);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-delay: 0ms !important;
+		transition-duration: 0.001ms !important;
+	}
+}
