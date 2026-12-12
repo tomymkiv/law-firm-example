@@ -8,36 +8,35 @@ import { Image } from "astro:assets";
 	aria-labelledby="sobre-title"
 >
 	<div class="mx-auto grid w-full max-w-measure grid-cols-12 gap-x-6 gap-y-[clamp(2.5rem,5vw,4rem)] px-pad">
-		<div class="col-span-full lg:col-span-7">
+		<div class="col-span-full lg:col-span-8">
 			<h2
 				id="sobre-title"
-				class="max-w-[15ch] text-[clamp(2.15rem,4.2vw,3.4rem)] leading-[1.06]"
+				class="text-[clamp(2.8rem,6vw,5.75rem)] leading-[0.99] tracking-[-0.035em]"
 			>
-				Su caso no se deriva.{" "}
-				<span class="text-ember-bright">Se lleva.</span>
+				<span class="block">Dra. Claudia</span>
+				<span class="block">Vergara</span>
 			</h2>
 
-			<div class="mt-8 flex max-w-[58ch] flex-col gap-4 text-[0.98rem] leading-[1.75] text-mist">
-				<p>
-					Abogada recibida en 
-				</p>
-				<p>
-					Claudia Vergara ejerce derecho penal, laboral y de familia
-					ante los tribunales. Atiende personalmente la primera
-					conversación y mantiene el mismo criterio desde la
-					evaluación del caso hasta su término.
-				</p>
-				<p>
-					Este sitio no publica resultados, testimonios ni cifras:
-					cada caso se evalúa por sus antecedentes y su prueba. Lo que
-					sí puede saber de antemano es cómo se trabaja.
-				</p>
-			</div>
+			<p class="mt-6 font-sans text-[0.7rem] font-medium tracking-[0.16em] text-ember uppercase">
+				Su caso no se deriva. Se lleva.
+			</p>
+
+			<p class="mt-8 max-w-[54ch] text-[0.98rem] leading-[1.75] text-mist">
+				Abogada. Llevo casos de derecho penal, laboral y de familia ante
+				los tribunales.
+			</p>
+
+			<blockquote
+				class="mt-8 max-w-[58ch] text-[clamp(1.1rem,1.7vw,1.3rem)] leading-[1.5] tracking-[-0.01em] text-bone"
+			>
+				«Atiendo personalmente la primera conversación y mantengo el mismo
+				criterio desde la evaluación del caso hasta su término.»
+			</blockquote>
 		</div>
 
-		<div class="col-span-full self-start lg:col-span-4 lg:col-start-9">
-			<div class="overflow-hidden xl:min-w-[200px] xl:min-h-[200px] rounded-2xl border border-line bg-surface">
-				<Image class="block h-auto xl:h-full w-full object-cover" src={abogada} alt="" />
+		<div class="col-span-full max-w-[22rem] lg:col-span-3 lg:col-start-10 lg:max-w-none">
+			<div class="overflow-hidden border border-line bg-surface">
+				<Image class="block aspect-[4/5] w-full object-cover" src={abogada} alt="" />
 			</div>
 		</div>
 	</div>

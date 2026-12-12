@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Al publicar en un dominio propio, actualizar esta URL junto con astro.config.mjs.
+Sitemap: https://tomymkiv.github.io/law-firm-example/sitemap.xml

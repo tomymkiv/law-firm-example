@@ -1,4 +1,6 @@
 ---
+import { addressLine, mapsUrl } from "@/data/site";
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const nav = [
 	{ href: "#areas", label: "Áreas" },
@@ -28,6 +30,21 @@ const nav = [
 					))
 				}
 			</nav>
+		</div>
+		<div class="flex flex-col justify-between gap-x-10 gap-y-3 border-b border-line py-5 sm:flex-row sm:items-baseline">
+			<p class="font-sans text-[0.7rem] font-medium tracking-[0.16em] text-ash uppercase">
+				Abogada en Monte Grande · Esteban Echeverría
+			</p>
+			<address class="not-italic text-[0.82rem] leading-[1.6] text-mist">
+				<a
+					class="transition-colors duration-300 hover:text-ember-bright focus-visible:text-ember-bright"
+					href={mapsUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					{addressLine}
+				</a>
+			</address>
 		</div>
 		<div class="flex flex-col justify-between gap-x-10 gap-y-3 pt-5 text-[0.74rem] leading-[1.6] text-ash sm:flex-row">
 			<p class="max-w-[70ch]">

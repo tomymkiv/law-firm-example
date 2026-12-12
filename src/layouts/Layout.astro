@@ -1,8 +1,10 @@
 ---
-import "../styles/global.css";
-import SiteFooter from "../components/SiteFooter.astro";
-import SiteHeader from "../components/SiteHeader.astro";
+import "@/styles/global.css";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
 import { ClientRouter } from "astro:transitions";
+import heroImg from "@/assets/hero-img.webp";
+import { site } from "@/data/site";
 
 interface Props {
 	title: string;
@@ -13,24 +15,66 @@ interface Props {
 const { title, description, hideWhatsApp = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-// shortcut: número real pendiente, reemplazar antes de publicar.
-const whatsapp = "reemplazar";
+const canonical = Astro.url.href;
+const homeUrl = new URL(`${base}/`, Astro.url).href;
+const ogImage = new URL(heroImg.src, Astro.url).href;
+const confirmed = (value: string) => value !== "reemplazar";
+
+// Ficha local: dirección, zona de atención y contacto salen de site.ts para que
+// coincidan con el footer, el mapa y el perfil de Google.
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "LegalService",
+			"@id": `${homeUrl}#abogada`,
+			name: "Claudia Vergara, abogada",
+			url: homeUrl,
+			image: ogImage,
+			address: {
+				"@type": "PostalAddress",
+				streetAddress: site.street,
+				postalCode: site.postalCode,
+				addressLocality: site.locality,
+				addressRegion: site.region,
+				addressCountry: site.country,
+			},
+			areaServed: site.served.map((name) => ({ "@type": "City", name })),
+			knowsLanguage: "es-AR",
+			...(confirmed(site.phone) ? { telephone: site.phone } : {}),
+			...(confirmed(site.email) ? { email: site.email } : {}),
+		},
+		{
+			"@type": "WebSite",
+			"@id": `${homeUrl}#sitio`,
+			url: homeUrl,
+			name: "Claudia Vergara, abogada",
+			inLanguage: "es-AR",
+		},
+	],
+};
 ---
 
 <!doctype html>
-<html lang="es-CL">
+<html lang="es-AR">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
 		<meta name="theme-color" content="#0b0a08" />
 		<meta name="color-scheme" content="dark" />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
 		<meta property="og:type" content="website" />
-		<meta property="og:locale" content="es_CL" />
+		<meta property="og:locale" content="es_AR" />
+		<meta property="og:site_name" content="Claudia Vergara, abogada" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 		<ClientRouter />
 		<title>{title}</title>
 	</head>
@@ -47,7 +91,7 @@ const whatsapp = "reemplazar";
 		{
 			!hideWhatsApp && (
 				<a
-					href={`https://wa.me/${whatsapp}`}
+					href={`https://wa.me/${site.whatsapp}`}
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="Escribir por WhatsApp"

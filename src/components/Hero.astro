@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import ActionLink from "./ActionLink.astro";
+import ActionLink from "@/components/ActionLink.astro";
 import hero_img from "@/assets/hero-img.webp";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -52,15 +52,16 @@ const facts = [
 				<div class="col-span-full animate-[hero-in_850ms_var(--ease-soft)_both] lg:col-span-8 xl:col-span-7">
 					<h1
 						id="hero-title"
-						class="max-w-[12.5ch] text-[clamp(2.8rem,11vw,3.75rem)] leading-[0.99] tracking-[-0.035em] sm:text-[clamp(3.5rem,8vw,5rem)] lg:text-[clamp(4.25rem,6vw,5.75rem)]"
+						class="max-w-[14ch] text-[clamp(2.8rem,11vw,3.75rem)] leading-[0.99] tracking-[-0.035em] sm:text-[clamp(3.5rem,8vw,5rem)] lg:text-[clamp(4.25rem,6vw,5.75rem)]"
 					>
-						Su caso, en manos de una{" "}
-						<span class="text-ember-bright">sola abogada.</span>
+						Defensa legal y {" "}
+						<span class="text-ember-bright">compromiso</span>
 					</h1>
 					<p class="mt-7 max-w-[46ch] text-[1rem] leading-[1.7] text-mist sm:mt-8 sm:text-[1.05rem]">
-						Derecho penal, laboral y de familia. La misma abogada
-						que escucha su caso lo estudia y lo representa ante los
-						tribunales, sin intermediarios.
+						Su caso, en manos de una sola abogada. Derecho penal,
+						laboral y de familia: la misma profesional que lo escucha
+						lo estudia y lo representa ante los tribunales, sin
+						intermediarios.
 					</p>
 					<div class="mt-9 flex flex-col items-stretch gap-5 sm:flex-row sm:items-center sm:gap-7">
 						<ActionLink class="w-full sm:w-auto" href={`${base}/contacto`}>

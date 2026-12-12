@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cuatro URLs estáticas; si cambia site/base en astro.config.mjs, actualizar acá. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<url>
+		<loc>https://tomymkiv.github.io/law-firm-example/</loc>
+		<lastmod>2026-12-12</lastmod>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://tomymkiv.github.io/law-firm-example/contacto/</loc>
+		<lastmod>2026-12-12</lastmod>
+		<priority>0.8</priority>
+	</url>
+	<url>
+		<loc>https://tomymkiv.github.io/law-firm-example/privacidad/</loc>
+		<lastmod>2026-12-12</lastmod>
+		<priority>0.3</priority>
+	</url>
+	<url>
+		<loc>https://tomymkiv.github.io/law-firm-example/aviso-legal/</loc>
+		<lastmod>2026-12-12</lastmod>
+		<priority>0.3</priority>
+	</url>
+</urlset>
