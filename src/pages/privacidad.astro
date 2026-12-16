@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { addressLine, site } from "@/data/site";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const updated = "11 de diciembre de 2026";
@@ -8,8 +9,8 @@ const sections = [
 	{
 		title: "Responsable del tratamiento",
 		body: [
-			"Claudia Vergara, abogada, es responsable de los datos personales que recibe a través de este sitio.",
-			"Domicilio: Av. V. Fair 1451, B1805 Esteban Echeverría, Provincia de Buenos Aires, Argentina. Contacto: reemplazar.",
+			"Dra. Claudia Vergara es responsable de los datos personales que recibe a través de este sitio.",
+			`Domicilio: ${addressLine}, Argentina. Contacto: ${site.email}.`,
 		],
 	},
 	{
@@ -52,7 +53,7 @@ const sections = [
 	},
 	{
 		title: "Cómo ejercerlos",
-		body: ["Escribiendo a reemplazar o por WhatsApp a reemplazar."],
+		body: [`Escribiendo a ${site.email} o por WhatsApp al ${site.phone}.`],
 	},
 	{
 		title: "Cookies",
@@ -64,8 +65,8 @@ const pending = "reemplazar";
 ---
 
 <Layout
-	title="Política de privacidad — Claudia Vergara, abogada"
-	description="Cómo se tratan los datos personales que se reciben a través del sitio de Claudia Vergara, abogada."
+	title="Política de privacidad — Dra. Claudia Vergara"
+	description="Cómo se tratan los datos personales que se reciben a través del sitio de Dra. Claudia Vergara."
 >
 	<div class="mx-auto w-full max-w-measure px-pad py-[clamp(3rem,7vw,6rem)]">
 		<a

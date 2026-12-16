@@ -4,55 +4,34 @@ import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import { ClientRouter } from "astro:transitions";
 import heroImg from "@/assets/hero-img.webp";
-import { site } from "@/data/site";
+import { site, whatsappUrl } from "@/data/site";
+import { graph, legalService, person, webSite, type SchemaNode } from "@/lib/schema";
 
 interface Props {
 	title: string;
 	description: string;
 	hideWhatsApp?: boolean;
+	/** Nodos extra del @graph para esta ruta. false = sin schema. */
+	schema?: SchemaNode[] | false;
 }
 
-const { title, description, hideWhatsApp = false } = Astro.props;
+const { title, description, hideWhatsApp = false, schema } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const canonical = Astro.url.href;
 const homeUrl = new URL(`${base}/`, Astro.url).href;
 const ogImage = new URL(heroImg.src, Astro.url).href;
-const confirmed = (value: string) => value !== "reemplazar";
 
-// Ficha local: dirección, zona de atención y contacto salen de site.ts para que
-// coincidan con el footer, el mapa y el perfil de Google.
-const jsonLd = {
-	"@context": "https://schema.org",
-	"@graph": [
-		{
-			"@type": "LegalService",
-			"@id": `${homeUrl}#abogada`,
-			name: "Claudia Vergara, abogada",
-			url: homeUrl,
-			image: ogImage,
-			address: {
-				"@type": "PostalAddress",
-				streetAddress: site.street,
-				postalCode: site.postalCode,
-				addressLocality: site.locality,
-				addressRegion: site.region,
-				addressCountry: site.country,
-			},
-			areaServed: site.served.map((name) => ({ "@type": "City", name })),
-			knowsLanguage: "es-AR",
-			...(confirmed(site.phone) ? { telephone: site.phone } : {}),
-			...(confirmed(site.email) ? { email: site.email } : {}),
-		},
-		{
-			"@type": "WebSite",
-			"@id": `${homeUrl}#sitio`,
-			url: homeUrl,
-			name: "Claudia Vergara, abogada",
-			inLanguage: "es-AR",
-		},
-	],
-};
+// Ficha común a todas las rutas; cada página suma sus propios nodos.
+const jsonLd =
+	schema === false
+		? null
+		: graph([
+				legalService(homeUrl, ogImage),
+				person(homeUrl),
+				webSite(homeUrl),
+				...(schema ?? []),
+			]);
 ---
 
 <!doctype html>
@@ -68,13 +47,13 @@ const jsonLd = {
 		<link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="es_AR" />
-		<meta property="og:site_name" content="Claudia Vergara, abogada" />
+		<meta property="og:site_name" content={site.name} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
 		<meta property="og:image" content={ogImage} />
 		<meta name="twitter:card" content="summary_large_image" />
-		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 		<ClientRouter />
 		<title>{title}</title>
 	</head>
@@ -91,7 +70,7 @@ const jsonLd = {
 		{
 			!hideWhatsApp && (
 				<a
-					href={`https://wa.me/${site.whatsapp}`}
+					href={whatsappUrl}
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="Escribir por WhatsApp"

@@ -1,4 +1,6 @@
 ---
+import { faqPage, graph } from "@/lib/schema";
+
 const faqs = [
 	{
 		q: "¿Cómo elegir un abogado penalista en Monte Grande?",
@@ -65,6 +67,8 @@ const faqs = [
 			}
 		</div>
 	</div>
+
+	<script type="application/ld+json" set:html={JSON.stringify(graph([faqPage(faqs)]))} />
 </section>
 
 <style>

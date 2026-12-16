@@ -1,5 +1,5 @@
 ---
-import { addressLine, mapsUrl } from "@/data/site";
+import { addressLine, mapsUrl, site } from "@/data/site";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const nav = [
@@ -14,8 +14,8 @@ const nav = [
 <footer class="bg-ink py-[clamp(2.5rem,4vw,3.5rem)]">
 	<div class="mx-auto w-full max-w-measure px-pad">
 		<div class="flex flex-col justify-between gap-x-10 gap-y-6 border-b border-line pb-7 sm:flex-row sm:items-baseline">
-			<a class="flex items-baseline gap-3" href={`${base}/`} aria-label="Claudia Vergara, abogada — inicio">
-				<span class="text-[1.05rem] leading-none font-medium tracking-[-0.02em]">Claudia Vergara</span>
+			<a class="flex items-baseline gap-3" href={`${base}/`} aria-label="Dra. Claudia Vergara — inicio">
+				<span class="text-[1.05rem] leading-none font-medium tracking-[-0.02em]">Dra. Claudia Vergara</span>
 				<span class="font-sans text-[0.7rem] font-medium tracking-[0.2em] text-ash uppercase">Abogada</span>
 			</a>
 			<nav class="flex flex-wrap items-center gap-x-6 gap-y-3" aria-label="Pie de página">
@@ -32,9 +32,24 @@ const nav = [
 			</nav>
 		</div>
 		<div class="flex flex-col justify-between gap-x-10 gap-y-3 border-b border-line py-5 sm:flex-row sm:items-baseline">
-			<p class="font-sans text-[0.7rem] font-medium tracking-[0.16em] text-ash uppercase">
-				Abogada en Monte Grande · Esteban Echeverría
-			</p>
+			<div class="flex flex-col gap-1.5">
+				<p class="font-sans text-[0.7rem] font-medium tracking-[0.16em] text-ash uppercase">
+					Abogada en Monte Grande · Esteban Echeverría
+				</p>
+				<p class="text-[0.82rem] leading-[1.6] text-mist">
+					Tel: <a
+						class="transition-colors duration-300 hover:text-ember-bright focus-visible:text-ember-bright"
+						href={`tel:${site.phoneUri}`}
+					>{site.phone}</a>
+					· <a
+						class="transition-colors duration-300 hover:text-ember-bright focus-visible:text-ember-bright"
+						href={`mailto:${site.email}`}
+					>{site.email}</a>
+				</p>
+				<p class="text-[0.82rem] leading-[1.6] text-mist">
+					Horario de atención: {site.hours}
+				</p>
+			</div>
 			<address class="not-italic text-[0.82rem] leading-[1.6] text-mist">
 				<a
 					class="transition-colors duration-300 hover:text-ember-bright focus-visible:text-ember-bright"
@@ -48,7 +63,7 @@ const nav = [
 		</div>
 		<div class="flex flex-col justify-between gap-x-10 gap-y-3 pt-5 text-[0.74rem] leading-[1.6] text-ash sm:flex-row">
 			<p class="max-w-[70ch]">
-				© 2026 Claudia Vergara, abogada. La información de este sitio es general y no
+				© 2026 Dra. Claudia Vergara. La información de este sitio es general y no
 				sustituye la evaluación de un caso concreto.
 			</p>
 			<p class="shrink-0">Sitio en preparación — datos por confirmar.</p>
